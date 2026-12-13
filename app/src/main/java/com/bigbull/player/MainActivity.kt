@@ -264,7 +264,7 @@ class MainActivity : AppCompatActivity() {
         try {
           const catName = cat.name || cat.id || cat.type;
           if (!categories.includes(catName)) categories.push(catName);
-          const catUrl = `${'baseUrl}/catalog/${cat.type}/${cat.id}.json`;
+          const catUrl = `${'$'}{baseUrl}/catalog/${'$'}{cat.type}/${'$'}{cat.id}.json`;
           const res = await fetch(catUrl);
           const catData = await res.json();
           if (catData.metas) {
@@ -301,9 +301,9 @@ class MainActivity : AppCompatActivity() {
         card.className = 'card';
         card.tabIndex = 0;
         card.innerHTML = `
-          <img src="${item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
-          <div class="title">${item.name}</div>
-          <div class="sub">${item._cat}</div>
+          <img src="${'$'}{item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
+          <div class="title">${'$'}{item.name}</div>
+          <div class="sub">${'$'}{item._cat}</div>
         `;
         card.onclick = () => handleItemClick(item);
         gridEl.appendChild(card);
@@ -321,13 +321,13 @@ class MainActivity : AppCompatActivity() {
       // Eğer Dizi/Seri ise önce bölümleri (/meta/series/...) çek
       if (item.type === 'series') {
         try {
-          const metaUrl = `${item._baseUrl}/meta/${item.type}/${encodeURIComponent(item.id)}.json`;
+          const metaUrl = `${'$'}{item._baseUrl}/meta/${'$'}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -340,7 +340,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -353,7 +353,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -421,7 +421,7 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{baseUrl}/catalog/${'cat.type}/${cat.id}.json`;
+}{baseUrl}/catalog/${'$'}{cat.type}/${'$'}{cat.id}.json`;
           const res = await fetch(catUrl);
           const catData = await res.json();
           if (catData.metas) {
@@ -458,9 +458,9 @@ class MainActivity : AppCompatActivity() {
         card.className = 'card';
         card.tabIndex = 0;
         card.innerHTML = `
-          <img src="${item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
-          <div class="title">${item.name}</div>
-          <div class="sub">${item._cat}</div>
+          <img src="${'$'}{item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
+          <div class="title">${'$'}{item.name}</div>
+          <div class="sub">${'$'}{item._cat}</div>
         `;
         card.onclick = () => handleItemClick(item);
         gridEl.appendChild(card);
@@ -478,13 +478,13 @@ class MainActivity : AppCompatActivity() {
       // Eğer Dizi/Seri ise önce bölümleri (/meta/series/...) çek
       if (item.type === 'series') {
         try {
-          const metaUrl = `${item._baseUrl}/meta/${item.type}/${encodeURIComponent(item.id)}.json`;
+          const metaUrl = `${'$'}{item._baseUrl}/meta/${'$'}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -497,7 +497,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -510,7 +510,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -578,7 +578,7 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{cat.type}/${'cat.id}.json`;
+}{cat.type}/${'$'}{cat.id}.json`;
           const res = await fetch(catUrl);
           const catData = await res.json();
           if (catData.metas) {
@@ -615,9 +615,9 @@ class MainActivity : AppCompatActivity() {
         card.className = 'card';
         card.tabIndex = 0;
         card.innerHTML = `
-          <img src="${item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
-          <div class="title">${item.name}</div>
-          <div class="sub">${item._cat}</div>
+          <img src="${'$'}{item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
+          <div class="title">${'$'}{item.name}</div>
+          <div class="sub">${'$'}{item._cat}</div>
         `;
         card.onclick = () => handleItemClick(item);
         gridEl.appendChild(card);
@@ -635,13 +635,13 @@ class MainActivity : AppCompatActivity() {
       // Eğer Dizi/Seri ise önce bölümleri (/meta/series/...) çek
       if (item.type === 'series') {
         try {
-          const metaUrl = `${item._baseUrl}/meta/${item.type}/${encodeURIComponent(item.id)}.json`;
+          const metaUrl = `${'$'}{item._baseUrl}/meta/${'$'}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -654,7 +654,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -667,7 +667,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -772,9 +772,9 @@ class MainActivity : AppCompatActivity() {
         card.className = 'card';
         card.tabIndex = 0;
         card.innerHTML = `
-          <img src="${'item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
-          <div class="title">${item.name}</div>
-          <div class="sub">${item._cat}</div>
+          <img src="${'$'}{item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
+          <div class="title">${'$'}{item.name}</div>
+          <div class="sub">${'$'}{item._cat}</div>
         `;
         card.onclick = () => handleItemClick(item);
         gridEl.appendChild(card);
@@ -792,13 +792,13 @@ class MainActivity : AppCompatActivity() {
       // Eğer Dizi/Seri ise önce bölümleri (/meta/series/...) çek
       if (item.type === 'series') {
         try {
-          const metaUrl = `${item._baseUrl}/meta/${item.type}/${encodeURIComponent(item.id)}.json`;
+          const metaUrl = `${'$'}{item._baseUrl}/meta/${'$'}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -811,7 +811,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -824,7 +824,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -893,8 +893,8 @@ class MainActivity : AppCompatActivity() {
 </body>
 </html>
 }{item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
-          <div class="title">${'item.name}</div>
-          <div class="sub">${item._cat}</div>
+          <div class="title">${'$'}{item.name}</div>
+          <div class="sub">${'$'}{item._cat}</div>
         `;
         card.onclick = () => handleItemClick(item);
         gridEl.appendChild(card);
@@ -912,13 +912,13 @@ class MainActivity : AppCompatActivity() {
       // Eğer Dizi/Seri ise önce bölümleri (/meta/series/...) çek
       if (item.type === 'series') {
         try {
-          const metaUrl = `${item._baseUrl}/meta/${item.type}/${encodeURIComponent(item.id)}.json`;
+          const metaUrl = `${'$'}{item._baseUrl}/meta/${'$'}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -931,7 +931,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -944,7 +944,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1013,7 +1013,7 @@ class MainActivity : AppCompatActivity() {
 </body>
 </html>
 }{item.name}</div>
-          <div class="sub">${'item._cat}</div>
+          <div class="sub">${'$'}{item._cat}</div>
         `;
         card.onclick = () => handleItemClick(item);
         gridEl.appendChild(card);
@@ -1031,13 +1031,13 @@ class MainActivity : AppCompatActivity() {
       // Eğer Dizi/Seri ise önce bölümleri (/meta/series/...) çek
       if (item.type === 'series') {
         try {
-          const metaUrl = `${item._baseUrl}/meta/${item.type}/${encodeURIComponent(item.id)}.json`;
+          const metaUrl = `${'$'}{item._baseUrl}/meta/${'$'}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1050,7 +1050,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1063,7 +1063,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1149,13 +1149,13 @@ class MainActivity : AppCompatActivity() {
       // Eğer Dizi/Seri ise önce bölümleri (/meta/series/...) çek
       if (item.type === 'series') {
         try {
-          const metaUrl = `${'item._baseUrl}/meta/${item.type}/${encodeURIComponent(item.id)}.json`;
+          const metaUrl = `${'$'}{item._baseUrl}/meta/${'$'}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1168,7 +1168,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1181,7 +1181,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1249,13 +1249,13 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{item._baseUrl}/meta/${'item.type}/${encodeURIComponent(item.id)}.json`;
+}{item._baseUrl}/meta/${'$'}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1268,7 +1268,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1281,7 +1281,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1349,13 +1349,13 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{item.type}/${'encodeURIComponent(item.id)}.json`;
+}{item.type}/${'$'}{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1368,7 +1368,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1381,7 +1381,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1454,8 +1454,8 @@ class MainActivity : AppCompatActivity() {
           const data = await res.json();
           if (data.meta && data.meta.videos && data.meta.videos.length > 0) {
             showModal(item.name + ' - Bölümler', data.meta.videos.map(v => ({
-              label: `S${'v.season || 1} B${v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+              label: `S${'$'}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1468,7 +1468,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1481,7 +1481,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1549,8 +1549,8 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{v.season || 1} B${'v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+}{v.season || 1} B${'$'}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1563,7 +1563,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1576,7 +1576,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1644,8 +1644,8 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{v.episode || ''} - ${'v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
+}{v.episode || ''} - ${'$'}{v.title || v.name || 'Bölüm'}`,
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1658,7 +1658,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1671,7 +1671,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1740,7 +1740,7 @@ class MainActivity : AppCompatActivity() {
 </body>
 </html>
 }{v.title || v.name || 'Bölüm'}`,
-              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'item.name} - ${v.title || ''}`)
+              action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'$'}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1753,7 +1753,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1766,7 +1766,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1834,7 +1834,7 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{item.name} - ${'v.title || ''}`)
+}{item.name} - ${'$'}{v.title || ''}`)
             })));
             return;
           }
@@ -1847,7 +1847,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1860,7 +1860,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -1941,7 +1941,7 @@ class MainActivity : AppCompatActivity() {
     async function fetchAndPlayStream(baseUrl, type, id, title) {
       setStatus(title + ' akışı alınıyor...');
       try {
-        const streamUrl = `${'baseUrl}/stream/${type}/${encodeURIComponent(id)}.json`;
+        const streamUrl = `${'$'}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -1954,7 +1954,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -2022,7 +2022,7 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{baseUrl}/stream/${'type}/${encodeURIComponent(id)}.json`;
+}{baseUrl}/stream/${'$'}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -2035,7 +2035,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -2103,7 +2103,7 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-}{type}/${'encodeURIComponent(id)}.json`;
+}{type}/${'$'}{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
 
@@ -2116,7 +2116,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
@@ -2197,7 +2197,7 @@ class MainActivity : AppCompatActivity() {
           processStreamObj(title, data.streams[0]);
         } else {
           showModal(title + ' - Kaynak Seçin', data.streams.map((s, idx) => ({
-            label: s.title || s.name || `Kaynak ${'idx + 1}`,
+            label: s.title || s.name || `Kaynak ${'$'}{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
         }
