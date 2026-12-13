@@ -5,10 +5,12 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Depoyu Cek
         uses: actions/checkout@v4
@@ -21,6 +23,8 @@ jobs:
 
       - name: Android SDK Kur
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools, platforms;android-34, build-tools;34.0.0'
 
       - name: Gradle 8.9 Kur
         uses: gradle/actions/setup-gradle@v4
