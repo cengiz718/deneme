@@ -23,11 +23,9 @@ jobs:
 
       - name: Android SDK Kur
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
+
+      - name: Gerekli Android SDK paketlerini kur
+        run: yes | sdkmanager --licenses && sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Gradle 8.9 Kur
         uses: gradle/actions/setup-gradle@v4
