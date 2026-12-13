@@ -421,8 +421,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{baseUrl}/catalog/${'cat.type}/${cat.id}.json`;
           const res = await fetch(catUrl);
           const catData = await res.json();
@@ -580,8 +578,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{cat.type}/${'cat.id}.json`;
           const res = await fetch(catUrl);
           const catData = await res.json();
@@ -739,8 +735,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{cat.id}.json`;
           const res = await fetch(catUrl);
           const catData = await res.json();
@@ -898,8 +892,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{item.poster || item.logo || ''}" onerror="this.style.opacity='0.2'">
           <div class="title">${'item.name}</div>
           <div class="sub">${item._cat}</div>
@@ -1020,8 +1012,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{item.name}</div>
           <div class="sub">${'item._cat}</div>
         `;
@@ -1141,8 +1131,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{item._cat}</div>
         `;
         card.onclick = () => handleItemClick(item);
@@ -1261,8 +1249,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{item._baseUrl}/meta/${'item.type}/${encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
@@ -1363,8 +1349,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{item.type}/${'encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
@@ -1465,8 +1449,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{encodeURIComponent(item.id)}.json`;
           const res = await fetch(metaUrl);
           const data = await res.json();
@@ -1567,8 +1549,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{v.season || 1} B${'v.episode || ''} - ${v.title || v.name || 'Bölüm'}`,
               action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
             })));
@@ -1664,8 +1644,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{v.episode || ''} - ${'v.title || v.name || 'Bölüm'}`,
               action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${item.name} - ${v.title || ''}`)
             })));
@@ -1761,8 +1739,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{v.title || v.name || 'Bölüm'}`,
               action: () => fetchAndPlayStream(item._baseUrl, 'series', v.id, `${'item.name} - ${v.title || ''}`)
             })));
@@ -1858,8 +1834,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{item.name} - ${'v.title || ''}`)
             })));
             return;
@@ -1954,8 +1928,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{v.title || ''}`)
             })));
             return;
@@ -2050,8 +2022,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{baseUrl}/stream/${'type}/${encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
@@ -2133,8 +2103,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{type}/${'encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
@@ -2216,8 +2184,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{encodeURIComponent(id)}.json`;
         const res = await fetch(streamUrl);
         const data = await res.json();
@@ -2299,8 +2265,6 @@ class MainActivity : AppCompatActivity() {
   </script>
 </body>
 </html>
-    """.trimIndent()
-}
 }{idx + 1}`,
             action: () => processStreamObj(title, s)
           })));
